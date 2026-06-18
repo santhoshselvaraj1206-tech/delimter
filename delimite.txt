@@ -1,0 +1,10 @@
+delimiter //
+create procedure procedure3(rno int, out smark int)
+begin
+select mark into smark from student where rollno = rno;
+end;
+//
+delimiter ;
+call procedure3(3, @smark);
+select concat('result is',@smark) as 'result';
+
